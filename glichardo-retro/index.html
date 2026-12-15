@@ -59,6 +59,39 @@
         function premioFalso() {
             alert("¡ENHORABUENA! Manda un SMS con la palabra IPOD al 7744 (Coste: 1,42 EUR + IVA) para recibir tu premio en 3 a 5 días laborables.");
         }
+
+        function bola8() {
+            var respuestas = [
+                "Las estrellas dicen que si, pero pasa antes el CCleaner.",
+                "Ni de broma, fracasao",
+                "Pregunta otra vez cuando vuelva el ADSL.",
+                "Si, espabila.",
+                "Error 404"
+            ];
+            var elegida = respuestas[Math.floor(Math.random() * respuestas.length)];
+            alert("El Oraculo dice:\n\n" + elegida);
+        }
+
+        document.onmousemove = function(e) {
+            var x = e ? e.pageX : event.clientX;
+            var y = e ? e.pageY : event.clientY;
+            var estrella = document.createElement("span");
+            var simbolos = ["*", "+", "·", "★"];
+            var colores = ["#FFFF00", "#00FFFF", "#FF00FF", "#00FF00"];
+            estrella.innerHTML = simbolos[Math.floor(Math.random() * simbolos.length)];
+            estrella.style.position = "absolute";
+            estrella.style.left = (x + 8) + "px";
+            estrella.style.top = (y + 8) + "px";
+            estrella.style.color = colores[Math.floor(Math.random() * colores.length)];
+            estrella.style.fontSize = "14px";
+            estrella.style.pointerEvents = "none";
+            document.body.appendChild(estrella);
+            setTimeout(function() {
+                if (estrella.parentNode) {
+                    estrella.parentNode.removeChild(estrella);
+                }
+            }, 400);
+        };
     </script>
 </head>
 <body>
@@ -69,7 +102,7 @@
             <tr>
                 <td align="center">
                     <font face="Arial" size="2" color="#FF0000"><b><blink>¡¡¡FELICIDADES ERES EL VISITANTE 999.999!!! HAS GANADO UN IPOD TOUCH DE 8GB GRATIS</blink></b></font>
-                      
+                      
                     <input type="button" class="boton-retro" value="RECLAMAR PREMIO" onclick="premioFalso()">
                 </td>
             </tr>
@@ -108,7 +141,13 @@
         <table class="borde-3d" bordercolor="#00FFFF" bgcolor="#001122" cellpadding="15" width="850">
             <tr>
                 <td align="center">
-                    <font size="7" color="#FFFF00" face="Comic Sans MS"><b>~*GLICHARDO'S CYBER-ZONE*~</b></font><br>
+                    <table border="0" cellpadding="5">
+                        <tr>
+                            <td><img src="assets/llamas.gif" alt="[GIF LLAMAS]" width="65" height="65"></td>
+                            <td align="center"><font size="7" color="#FFFF00" face="Comic Sans MS"><b>~*GLICHARDO'S CYBER-ZONE*~</b></font></td>
+                            <td><img src="assets/llamas.gif" alt="[GIF LLAMAS]" width="65" height="65"></td>
+                        </tr>
+                    </table>
                     <font size="3" color="#00FF00"><i>"LLevo almenos 2 meses creando cosas. Próximamente en Tuenti."</i></font>
                     <br><br>
                     <table border="2" bordercolor="#FF0000" bgcolor="#330000" cellpadding="5">
@@ -118,6 +157,8 @@
                             </td>
                         </tr>
                     </table>
+                    <br>
+                    <img src="assets/en_construccion.gif" alt="[GIF OBRERO EN CONSTRUCCION]" width="120" height="120">
                 </td>
             </tr>
         </table>
@@ -139,8 +180,15 @@
                         </tr>
                         <tr>
                             <td>
-                                <font face="Tahoma" size="2" color="#006600"><b>● Conectado</b></font><br>
-                                <font face="Tahoma" size="2" color="#000066"><b>Nick:</b> ~*Glichardo*~</font><br>
+                                <table border="0" cellpadding="2">
+                                    <tr>
+                                        <td><img src="assets/avatar.jpg" alt="[AVATAR MSN]" width="48" height="48" border="1"></td>
+                                        <td>
+                                            <font face="Tahoma" size="2" color="#006600"><b>● Conectado</b></font><br>
+                                            <font face="Tahoma" size="2" color="#000066"><b>Nick:</b> ~*Glichardo*~</font>
+                                        </td>
+                                    </tr>
+                                </table>
                                 <font face="Tahoma" size="1" color="#444444"><i>Subnick: "No molestar..."</i></font><br><br>
                                 <center>
                                     <input type="button" class="boton-retro" value="ENVIAR ZUMBIDO" onclick="zumbido()">
@@ -210,10 +258,45 @@
                                     » <b>Antonio Recio</b> (Ausente)<br>
                                     » <b>XxUsuarioAnonimoxX</b><br>
                                     » <b>Okami543</b><br>
-                                    » <b>yoquesevvv</b>
-                                    » <b>olav el vikingo</b>
+                                    » <b>yoquesevvv</b><br>
+                                    » <b>olav el vikingo</b><br>
                                     » +82 amigos más...
                                 </font>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <table border="3" bordercolor="#00FF00" bgcolor="#002200" cellpadding="8" width="100%">
+                        <tr>
+                            <td bgcolor="#008800">
+                                <font face="Arial" size="2" color="#FFFFFF"><b>FRASES PARA TU MSN</b></font>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <font face="Comic Sans MS" size="1" color="#FFFF00">
+                                    "hola, esto es una prueba"<br><br>
+                                    "aoiwd esto es otra prueba"<br><br>
+                                    "en mi ordenador funcionaba"
+                                </font>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <table border="3" bordercolor="#9933FF" bgcolor="#1A0033" cellpadding="8" width="100%">
+                        <tr>
+                            <td bgcolor="#6600CC">
+                                <font face="Arial" size="2" color="#FFFFFF"><b>ORACULO DEL FUTURO</b></font>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center">
+                                <font face="Arial" size="1" color="#FFCCFF">Haz una pregunta mentalmente y pulsa la bola:</font><br><br>
+                                <input type="button" class="boton-retro" value="CONSULTAR BOLA 8" onclick="bola8()">
                             </td>
                         </tr>
                     </table>
@@ -273,8 +356,13 @@
                     <table border="3" bordercolor="#FF9900" bgcolor="#221100" cellpadding="12" width="100%">
                         <tr>
                             <td>
-                                <font size="5" color="#FF9900"><u><b>3. MI EQUIPO INFORMÁTICO (SUPERCOMPUTADORA)</b></u></font>
-                                <br><br>
+                                <table border="0" width="100%">
+                                    <tr>
+                                        <td><font size="5" color="#FF9900"><u><b>3. MI EQUIPO INFORMÁTICO (SUPERCOMPUTADORA)</b></u></font></td>
+                                        <td align="right"><img src="assets/pc_humo.gif" alt="[GIF PC]" width="140" height="90"></td>
+                                    </tr>
+                                </table>
+                                <br>
                                 <table border="1" bordercolor="#FF9900" cellpadding="6" width="100%" bgcolor="#000000">
                                     <tr>
                                         <td><font color="#FFFF00"><b>Procesador:</b></font></td>
@@ -310,9 +398,9 @@
                                 <font size="5" color="#FFFF00"><u><b>4. ZONA DE DESCARGAS DIRECTAS (MEGAUPLOAD)</b></u></font>
                                 <br><br>
                                 <font color="#FFFFFF">
-                                     <a href="#" onclick="alert('Por favor, espera 45 segundos para descargar como usuario gratuito o compra una cuenta Megaupload Premium.'); return false;">Descargar mi Currículum en formato .TXT (4 KB)</a><br><br>
+                                     <img src="assets/new_parpadeo.gif" alt="[NEW]" width="45" height="30"> <a href="#" onclick="alert('Por favor, espera 45 segundos para descargar como usuario gratuito o compra una cuenta Megaupload Premium.'); return false;">Descargar mi Currículum en formato .TXT (4 KB)</a><br><br>
                                      <a href="#" onclick="alert('Descargando pack_tonos_polifonicos_nokia_3310.rar (142 KB)...'); return false;">Escuchar mis grabaciones de piano en formato MIDI</a><br><br>
-                                     <a href="#" onclick="alert('Abriendo enlace ed2k://|file|Nero_Burning_ROM_7_Full_Crack_Serial.exe|...'); return false;">Descargar Nero Burning ROM 7 + Crack (Link eMule)</a><br><br>
+                                     <img src="assets/new_parpadeo.gif" alt="[NEW]" width="45" height="30"> <a href="#" onclick="alert('Abriendo enlace ed2k://|file|Nero_Burning_ROM_7_Full_Crack_Serial.exe|...'); return false;">Descargar Nero Burning ROM 7 + Crack (Link eMule)</a><br><br>
                                      <a href="/">Volver a mi otra web antigua</a>
                                 </font>
                             </td>
@@ -375,6 +463,33 @@
                                     » <a href="../index.html">Buscador GlichFind (Directorio de webs)</a><br>
                                     » <a href="#" onclick="alert('Error 404: El servidor de Lycos Tripod ha sido cerrado.'); return false;">Foro Oficial Tuning Madrid 2003</a>
                                 </font>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <table border="3" bordercolor="#CCCCCC" bgcolor="#1A1A1A" cellpadding="12" width="100%">
+                        <tr>
+                            <td align="center">
+                                <font size="5" color="#00FFFF"><u><b>7. GALERIA DE FOTOS (CAMARA DIGITAL 3.2 MEGAPIXELES)</b></u></font>
+                                <br><br>
+                                <table border="1" bordercolor="#666666" cellpadding="8" bgcolor="#000000">
+                                    <tr>
+                                        <td align="center">
+                                            <img src="assets/foto_pc.jpg" alt="[PLACEHOLDER FOTO SETUP 2009]" width="160" height="120" border="1"><br>
+                                            <font size="1" color="#FFFF00">Mi habitacion (2009)</font>
+                                        </td>
+                                        <td align="center">
+                                            <img src="assets/foto_coche.jpg" alt="[PLACEHOLDER FOTO COCHE]" width="160" height="120" border="1"><br>
+                                            <font size="1" color="#FFFF00">El bolido en el barrio</font>
+                                        </td>
+                                        <td align="center">
+                                            <img src="assets/foto_fiesta.jpg" alt="[PLACEHOLDER FOTO TUENTI]" width="160" height="120" border="1"><br>
+                                            <font size="1" color="#FFFF00">Sabado noche (subida a Tuenti)</font>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                     </table>
