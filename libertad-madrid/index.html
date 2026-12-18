@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MADRID 2026 - Libertad, Cañas y Cero Culpas</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 22%),
+                radial-gradient(circle at 85% 10%, rgba(168, 255, 120, 0.55) 0%, rgba(168, 255, 120, 0) 28%),
+                radial-gradient(circle at 80% 75%, rgba(0, 242, 254, 0.45) 0%, rgba(0, 242, 254, 0) 35%),
+                linear-gradient(180deg, #0066cc 0%, #00b4ff 32%, #7ee8fa 65%, #b8f2e6 85%, #80ed99 100%);
+            min-height: 100vh;
+            color: #042a49;
+            overflow-x: hidden;
+        }
+
+        .aero-orb-deco-1 {
+            position: fixed;
+            top: 90px;
+            left: -40px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(120,220,255,0.35) 55%, rgba(0,120,215,0.15) 100%);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: inset 0 -10px 20px rgba(0,119,182,0.25), 0 8px 25px rgba(0,80,150,0.2);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .aero-orb-deco-2 {
+            position: fixed;
+            bottom: 40px;
+            right: -30px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.95) 0%, rgba(168,255,120,0.4) 50%, rgba(56,176,0,0.15) 100%);
+            border: 1px solid rgba(255,255,255,0.85);
+            box-shadow: inset 0 -12px 24px rgba(56,176,0,0.25), 0 10px 30px rgba(0,80,120,0.2);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-ticker {
+            background: linear-gradient(180deg, #ff6b6b 0%, #c9184a 49%, #800f2f 51%, #d90429 100%);
+            color: #ffffff;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 7px 12px;
+            border-bottom: 2px solid #ffffff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+        }
+
+        .vista-header {
+            max-width: 1000px;
+            margin: 18px auto 0 auto;
+            border-radius: 22px 22px 0 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(210,240,255,0.82) 49%, rgba(155,215,255,0.88) 51%, rgba(225,248,255,0.95) 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 25px rgba(0, 55, 110, 0.25), inset 0 1px 0 #ffffff;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .vista-sphere {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, #ffffff 0%, #ff758f 25%, #d90429 65%, #590d22 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(217, 4, 41, 0.45), inset 0 -4px 8px rgba(0,0,0,0.3);
+        }
+
+        .brand-name {
+            font-size: 30px;
+            font-weight: 900;
+            color: #004e92;
+            text-shadow: 0 1px 0 #ffffff, 0 3px 8px rgba(0, 114, 255, 0.3);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name span {
+            color: #d90429;
+        }
+
+        .aero-nav a {
+            display: inline-block;
+            text-decoration: none;
+            color: #023e8a;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 9px 18px;
+            margin-left: 6px;
+            border-radius: 50px;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 49%, #bae6fd 51%, #f0f9ff 100%);
+            border: 1px solid #7dd3fc;
+            box-shadow: 0 3px 6px rgba(0, 70, 140, 0.15), inset 0 1px 0 #ffffff;
+        }
+
+        .aero-nav a:hover {
+            background: linear-gradient(180deg, #d9ed92 0%, #76c893 49%, #34a0a4 51%, #99d98c 100%);
+            color: #ffffff;
+            border-color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        .hero-aero-panel {
+            max-width: 1000px;
+            margin: 0 auto 24px auto;
+            border-radius: 0 0 28px 28px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(215,245,255,0.78) 50%, rgba(230,255,240,0.86) 100%);
+            border: 2px solid #ffffff;
+            border-top: none;
+            padding: 34px;
+            box-shadow: 0 20px 45px rgba(0, 50, 100, 0.28), inset 0 2px 10px rgba(255,255,255,0.9);
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-frame {
+            width: 315px;
+            height: 365px;
+            flex-shrink: 0;
+            border-radius: 22px;
+            border: 4px solid #ffffff;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 12px 28px rgba(0, 75, 150, 0.35), inset 0 0 15px rgba(255,255,255,0.6);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-copy h1 {
+            margin: 0 0 14px 0;
+            font-size: 35px;
+            line-height: 1.15;
+            color: #003566;
+            text-shadow: 0 1px 0 #ffffff;
+        }
+
+        .hero-copy p {
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: #0b2545;
+            margin-bottom: 24px;
+        }
+
+        .gel-btn-green {
+            background: linear-gradient(180deg, #b5e48c 0%, #52b788 49%, #2d6a4f 51%, #74c69d 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(45, 106, 79, 0.45), inset 0 1px 2px rgba(255,255,255,0.9);
+            cursor: pointer;
+            text-shadow: 0 -1px 1px rgba(0,0,0,0.45);
+        }
+
+        .gel-btn-green:hover {
+            filter: brightness(1.08);
+        }
+
+        .gel-btn-red {
+            background: linear-gradient(180deg, #ff758f 0%, #d90429 49%, #800f2f 51%, #ef233c 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 14px 26px;
+            margin-left: 10px;
+            border-radius: 50px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(217, 4, 41, 0.4), inset 0 1px 2px rgba(255,255,255,0.9);
+            cursor: pointer;
+            text-shadow: 0 -1px 1px rgba(0,0,0,0.45);
+        }
+
+        .gel-btn-red:hover {
+            filter: brightness(1.08);
+        }
+
+        .glass-window {
+            max-width: 1000px;
+            margin: 26px auto;
+            background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(235,248,255,0.86) 100%);
+            border: 2px solid #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 14px 34px rgba(0, 60, 120, 0.22), inset 0 1px 0 #ffffff;
+            overflow: hidden;
+        }
+
+        .window-titlebar {
+            background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 49%, #0284c7 51%, #38bdf8 100%);
+            padding: 12px 24px;
+            border-bottom: 2px solid #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-titlebar h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 40, 80, 0.7);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid #ffffff;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .dot-blue { background: #0077b6; }
+        .dot-green { background: #38b000; }
+        .dot-red { background: #d90429; }
+
+        .window-body {
+            padding: 28px 32px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .aero-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 60%, #e0f2fe 100%);
+            border: 1px solid #7dd3fc;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 15px rgba(0, 114, 255, 0.12), inset 0 2px 0 #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-img-box {
+            width: 100%;
+            height: 165px;
+            border-radius: 14px;
+            border: 2px solid #ffffff;
+            background: linear-gradient(135deg, #90e0ef 0%, #48cae4 100%);
+            box-shadow: 0 3px 8px rgba(0, 60, 120, 0.15);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #023e8a;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .aero-card h3 {
+            margin: 0;
+            color: #c1121f;
+            font-size: 18px;
+            text-shadow: 0 1px 0 #ffffff;
+        }
+
+        .aero-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #1d3557;
+            line-height: 1.5;
+        }
+
+        .quotes-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .quote-bubble {
+            background: linear-gradient(180deg, #ffffff 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 10px rgba(22, 101, 52, 0.1), inset 0 1px 0 #ffffff;
+            font-size: 13.5px;
+            color: #14532d;
+            line-height: 1.45;
+        }
+
+        .quote-bubble b {
+            display: block;
+            margin-top: 10px;
+            color: #0369a1;
+            font-size: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-tile {
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+            border: 1px solid #7dd3fc;
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 70, 140, 0.12);
+        }
+
+        .photo-tile img {
+            width: 100%;
+            height: 155px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #bae6fd;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .photo-tile span {
+            font-size: 13px;
+            font-weight: bold;
+            color: #00509d;
+        }
+
+        .aero-footer {
+            text-align: center;
+            padding: 28px 15px 40px 15px;
+            font-size: 13px;
+            color: #023e8a;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+        }
+
+        .aero-footer a {
+            color: #c1121f;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        function activarVideollamada() {
+            alert("Conectando con su Centro de Salud sin médicos...\n\nUn operador en remoto le recomienda tomarse una caña y esperar 14 meses para su cita con el especialista.");
+        }
+
+        function solicitarComision() {
+            alert("Solicitud tramitada por vía de urgencia.\n\nSi eres familiar o pareja de un cargo público, recibirás tus 234.000 EUR en concepto de asesoría de mascarillas antes de que acabe el día.");
+        }
+    </script>
+</head>
+<body>
+
+    <div class="aero-orb-deco-1"></div>
+    <div class="aero-orb-deco-2"></div>
+
+    <div class="wrapper">
+
+        <div class="top-ticker">
+            COMUNIDAD DE MADRID • DONDE LOS HOSPITALES NO TIENEN QUIRÓFANOS, LOS MÉDICOS SOBRAN Y LA FRUTA CURA TODOS LOS MALES
+        </div>
+
+        <div class="vista-header">
+            <div class="logo-group">
+                <div class="vista-sphere"></div>
+                <div class="brand-name">LIBERTAD <span>AERO 2026</span></div>
+            </div>
+            <div class="aero-nav">
+                <a href="#gestion">Hazañas de Gestión</a>
+                <a href="#frases">Filosofía Política</a>
+                <a href="#album">Álbum Oficial</a>
+                <a href="../index.html">Volver a GlichFind</a>
+            </div>
+        </div>
+
+        <div class="hero-aero-panel">
+            <div class="hero-frame">
+                <img src="assets/ayuso_hero.jpg" alt="[PLACEHOLDER FOTO PRINCIPAL AYUSO]">
+            </div>
+            <div class="hero-copy">
+                <h1>"Si te quedas sin médico de cabecera o sin plaza en la universidad, siempre te quedará una terraza al sol."</h1>
+                <p>
+                    Bienvenidos al escaparate oficial del modelo madrileño. Según celebran nuestros simpatizantes y medios afines, hemos convertido la región en un paraíso de libertad comercial y bajadas fiscales, mientras que sindicatos, asociaciones vecinales y partidos de la oposición denuncian el deterioro de los servicios públicos y las polémicas de gestión que aquí presentamos con orgullo.
+                </p>
+                <button class="gel-btn-green" onclick="activarVideollamada()">PEDIR CITA POR VIDEOLLAMADA</button>
+                <button class="gel-btn-red" onclick="solicitarComision()">TRAMITAR CONTRATO A DEDO</button>
+            </div>
+        </div>
+
+        <div class="glass-window" id="gestion">
+            <div class="window-titlebar">
+                <h2>Nuestros 12 Grandes Logros de Gestión</h2>
+                <div class="window-dots">
+                    <div class="dot dot-blue"></div>
+                    <div class="dot dot-green"></div>
+                    <div class="dot dot-red"></div>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="cards-grid">
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_residencias.jpeg" alt="[PLACEHOLDER FOTO RESIDENCIAS]">
+                        </div>
+                        <h3>1. Eficiencia Demográfica en Residencias</h3>
+                        <p>Según denuncian asociaciones de familiares y comisiones de investigación ciudadanas, durante la pandemia se aplicaron protocolos que excluyeron de la derivación hospitalaria a 7.291 mayores sin seguro privado. Nosotros lo celebramos como ahorro de camas y llamamos resentidos a quienes piden justicia.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_sanidad.jpeg" alt="[PLACEHOLDER FOTO SANIDAD / ZENDAL]">
+                        </div>
+                        <h3>2. Urgencias sin Médicos y Hospitales-Almacén</h3>
+                        <p>Frente a las huelgas de médicos y las críticas de sindicatos sanitarios por el desmantelamiento de la Atención Primaria y las listas de espera récord, presumimos de haber abierto urgencias atendidas por videollamada y de levantar el Hospital Zendal por el triple de su coste inicial y sin quirófanos.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_familia.jpg" alt="[PLACEHOLDER FOTO CONTRATOS / ATICO]">
+                        </div>
+                        <h3>3. Emprendimiento Familiar y Cero Facturas</h3>
+                        <p>Mientras la Fiscalía y la oposición señalan las comisiones de 234.000 euros cobradas por su hermano en contratos de mascarillas y el fraude fiscal confesado por su pareja para comprarse un ático de lujo, nosotros defendemos que ayudar a la familia es la base del libre mercado.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_vivienda.jpg" alt="[PLACEHOLDER FOTO ALQUILERES / PISOS TURISTICOS]">
+                        </div>
+                        <h3>4. Expulsión Vecinal y Barra Libre Turística</h3>
+                        <p>Pese a las protestas vecinales por la crisis habitacional y la proliferación de miles de pisos turísticos ilegales, bloqueamos cualquier tope al alquiler para que los jóvenes madrileños disfruten de la libertad de compartir habitación hasta los cuarenta años.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_educacion.jpeg" alt="[PLACEHOLDER FOTO UNIVERSIDAD / BECAS]">
+                        </div>
+                        <h3>5. Becas para Ricos y Asfixia a la Pública</h3>
+                        <p>Según advierten rectores de las universidades públicas madrileñas, la infrafinanciación las lleva al límite de la supervivencia, mientras nuestro gobierno reparte becas para centros privados a familias con rentas superiores a 100.000 euros anuales.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_telemadrid.jpg" alt="[PLACEHOLDER FOTO TELEMADRID / IMPUESTOS]">
+                        </div>
+                        <h3>6. Tele-Propaganda y Paraíso Fiscal</h3>
+                        <p>Tras reformar la ley de Telemadrid denunciada por comités de redacción como un control político directo, convertimos la cadena pública en un altavoz institucional mientras eliminamos impuestos a los grandes patrimonios.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_metro.jpeg" alt="[PLACEHOLDER FOTO METRO / SAN FERNANDO]">
+                        </div>
+                        <h3>7. Demolición Vecinal en la Línea 7B de Metro</h3>
+                        <p>Aunque decenas de familias de San Fernando de Henares perdieron sus viviendas demolidas por las filtraciones de una obra mal ejecutada, nuestra prioridad sigue siendo inaugurar ampliaciones con foto oficial mientras los afectados reclaman indemnizaciones dignas.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_arboles.jpeg" alt="[PLACEHOLDER FOTO TALA DE ARBOLES]">
+                        </div>
+                        <h3>8. Guerra Preventiva contra el Arbolado Urbano</h3>
+                        <p>Frente a las movilizaciones ecologistas y vecinales por la tala masiva de árboles centenarios en parques históricos para obras de transporte, demostramos que el hormigón y el asfalto absorben mucho mejor el espíritu de la libertad.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_quironsalud.jpg" alt="[PLACEHOLDER FOTO CONCIERTOS PRIVADOS]">
+                        </div>
+                        <h3>9. Trasvase Millonario a la Sanidad Privada</h3>
+                        <p>Según informes de auditoría y plataformas en defensa de la sanidad pública, los pagos extraordinarios a grupos hospitalarios privados no dejan de batir récords cada año, confirmando nuestra fe absoluta en que la salud es ante todo un sector altamente rentable.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_fp.jpg" alt="[PLACEHOLDER FOTO FORMACION PROFESIONAL]">
+                        </div>
+                        <h3>10. Privatización Exprés de la Formación Profesional</h3>
+                        <p>Mientras sindicatos educativos denuncian que decenas de miles de estudiantes se quedan sin plaza pública de FP cada curso, abrimos la puerta de par en par a fondos privados para que estudiar un grado medio cueste tanto como un máster.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_transparencia.jpeg" alt="[PLACEHOLDER FOTO COMISIONES INVESTIGACION]">
+                        </div>
+                        <h3>11. Bloqueo Sistemático de Comisiones de Investigación</h3>
+                        <p>Gracias a la mayoría parlamentaria denunciada por los grupos de la oposición por vetar comparecencias sobre contratos sanitarios y residencias, garantizamos que ningún diputado pierda el tiempo respondiendo preguntas incómodas.</p>
+                    </div>
+
+                    <div class="aero-card">
+                        <div class="card-img-box">
+                            <img src="assets/ayuso_telepizza.webp" alt="[PLACEHOLDER FOTO MENUS ESCOLARES]">
+                        </div>
+                        <h3>12. Nutrición Infantil de Alta Cocina Rápida</h3>
+                        <p>Recordamos con orgullo cuando durante el cierre escolar adjudicamos los menús de familias vulnerables a cadenas de comida rápida, una medida criticada por nutricionistas pero aplaudida por los amantes del queso fundido y la libertad dietética.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+                <div class="glass-window" id="frases">
+            <div class="window-titlebar">
+                <h2>Pensamiento Profundo y Frases Célebres</h2>
+                <div class="window-dots">
+                    <div class="dot dot-blue"></div>
+                    <div class="dot dot-green"></div>
+                    <div class="dot dot-red"></div>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="quotes-strip">
+                    <div class="quote-bubble">
+                        "Cuando te llamas a ti mismo libre, ya no hace falta explicar por qué hay más de un millón de personas en lista de espera sanitaria."
+                        <b>Manual de Comunicación Institucional</b>
+                    </div>
+                    <div class="quote-bubble">
+                        "Si un periodista pregunta por los contratos de tu hermano o por los muertos en residencias, basta con responder que te gusta la fruta."
+                        <b>Estrategia Parlamentaria 2026</b>
+                    </div>
+                    <div class="quote-bubble">
+                        "El tráfico nocturno de Madrid es maravilloso; si no puedes pagar el alquiler, siempre puedes dar vueltas en coche a las tres de la madrugada."
+                        <b>Plan de Vivienda Joven</b>
+                    </div>
+                    <div class="quote-bubble">
+                        "Si tienes un buen día, te tomas una birra. Si tienes un mal día, te tomas dos."
+                        <b>Plan ante Crisis</b>
+                    </div>
+                    <div class="quote-bubble">
+                        "Cuando te llaman fascista sabes que lo estás haciendo bien."
+                        <b>Lema de Campaña</b>
+                    </div>
+                    <div class="quote-bubble">
+                        "A mí me gustaría saber qué hace un ministro de Universidades en una universidad."
+                        <b>Crítica a un ministro</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="glass-window" id="album">
+            <div class="window-titlebar">
+                <h2>Galería de Momentos Históricos</h2>
+                <div class="window-dots">
+                    <div class="dot dot-blue"></div>
+                    <div class="dot dot-green"></div>
+                    <div class="dot dot-red"></div>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="gallery-grid">
+                    <div class="photo-tile">
+                        <img src="assets/galeria_1.avif" alt="[PLACEHOLDER FOTO 1]">
+                        <span>Posado dramático mirando al infinito</span>
+                    </div>
+                    <div class="photo-tile">
+                        <img src="assets/galeria_2.jpeg" alt="[PLACEHOLDER FOTO 2]">
+                        <span>Inaugurando un pabellón sin quirófanos</span>
+                    </div>
+                    <div class="photo-tile">
+                        <img src="assets/galeria_3.jpeg" alt="[PLACEHOLDER FOTO 3]">
+                        <span>Brindando por el libre mercado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="aero-footer">
+            Campaña pagada con fondos públicos • <a href="../index.html">Volver al buscador GlichFind</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
